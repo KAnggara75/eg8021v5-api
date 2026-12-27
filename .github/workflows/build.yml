@@ -31,10 +31,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
 
@@ -49,7 +49,7 @@ jobs:
         run: go build -trimpath -ldflags="-s -w" -o eg8021v5-api-linux-amd64 .
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: eg8021v5-api-linux-amd64
           path: eg8021v5-api-linux-amd64
