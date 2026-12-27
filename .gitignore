@@ -1,0 +1,24 @@
+# Binaries & build artifacts
+eg8021v5-api
+eg8021v5-api-*
+tmp/
+build-errors.log
+
+# Local env & secrets
+.env
+.env.*
+
+# Local logs & dumps
+user_log.txt
+*.log
+
+# Reference / local-only directories
+huawei-ont-stats/
+
+# Postman exports
+*.postman_collection.json
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/
