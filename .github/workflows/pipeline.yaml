@@ -41,12 +41,8 @@ jobs:
       - name: Run go vet
         run: go vet ./...
 
-      - name: Verify build
-        run: CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /tmp/eg8021v5-api .
-
   docker_build_push:
     name: Build Docker Image (${{ matrix.arch }})
-    needs: [verify]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -104,7 +100,7 @@ jobs:
 
   docker_merge:
     name: Merge Multi-Arch Manifest
-    needs: [docker_build_push]
+    needs: [verify, docker_build_push]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
