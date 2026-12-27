@@ -4,8 +4,26 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+      - ".air.toml"
+      - "LICENSE"
+      - "*.postman_collection.json"
+      - "Dockerfile"
+      - ".dockerignore"
+      - ".github/workflows/pipeline.yaml"
   pull_request:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+      - ".air.toml"
+      - "LICENSE"
+      - "*.postman_collection.json"
+      - "Dockerfile"
+      - ".dockerignore"
+      - ".github/workflows/pipeline.yaml"
   workflow_dispatch:
 
 jobs:
